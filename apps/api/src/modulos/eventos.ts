@@ -101,7 +101,7 @@ export async function ponerALaVenta(c: Consultor, organizadorId: string, id: str
 
 const Programacion = z.object({
   _meta: z.object({ edicion: z.string(), fuente: z.string().optional(), notas: z.array(z.string()).optional() }).passthrough(),
-  islas: z.array(z.object({ id: z.string(), nombre: z.string(), estado: z.string().optional(), etiqueta: z.string().optional(), colores: z.record(z.string()) })),
+  islas: z.array(z.object({ id: z.string(), nombre: z.string(), estado: z.string().optional(), etiqueta: z.string().optional(), colores: z.record(z.string(), z.string()) })),
   recintos: z.array(z.object({ id: z.string(), nombre: z.string(), zona: z.string().optional(), municipio: z.string().nullable().optional(), isla: z.string(), verificar: z.boolean().optional() })),
   artistas: z.array(z.object({ id: z.string(), nombre: z.string(), procedencia: z.string().optional() })),
   espectaculos: z.array(z.object({
